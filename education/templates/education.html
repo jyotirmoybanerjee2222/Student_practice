@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Student Education Form</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                {{ form.name }}
+                <div class="text-danger small">{{ form.name.errors }}</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                {{ form.phone }}
+                <div class="text-danger small">{{ form.phone.errors }}</div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                {{ form.email }}
+                <div class="text-danger small">{{ form.email.errors }}</div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="mb-3">
+                <label class="form-label">Date of Birth</label>
+                {{ form.date_of_birth }}
+                <div class="text-danger small">{{ form.date_of_birth.errors }}</div>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+                {{ form.gender }}
+                <div class="text-danger small">{{ form.gender.errors }}</div>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                {{ form.category }}
+                <div class="text-danger small">{{ form.category.errors }}</div>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                {{ form.address }}
+                <div class="text-danger small">{{ form.address.errors }}</div>
+            </div>
+
+            <!-- Image -->
+            <div class="mb-3">
+                <label class="form-label">Profile Image</label>
+                {{ form.image }}
+                <div class="text-danger small">{{ form.image.errors }}</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Submit
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
